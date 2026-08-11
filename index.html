@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cymbalta&reg; Counter &mdash; Definium</title>
+<meta name="description" content="A live counter tracking how long it has been since FDA approval of Cymbalta for generalized anxiety disorder, styled for embedding in a Definium Therapeutics presentation slide.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: transparent;
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Fixed slide-friendly stage. Drop this frame straight into a widescreen
+     PowerPoint slide (13.33in x 7.5in @ 96dpi = 1280x720) as a transparent
+     PNG/web object; background shows through. */
+  .stage {
+    width: 1400px;
+    height: 640px;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: transparent;
+  }
+
+  .framing-above {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #46423A;
+    margin-bottom: 28px;
+  }
+
+  .counter-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .counter-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .counter-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .counter-value {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    justify-content: center;
+  }
+
+  .counter-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #46423A;
+  }
+
+  .counter-unit.years .counter-value {
+    font-size: 180px;
+    color: #340022;
+    min-width: 2.2ch;
+  }
+
+  .counter-unit.years .counter-label {
+    font-size: 22px;
+    color: #FF531E;
+    letter-spacing: 0.34em;
+  }
+
+  .details-row {
+    gap: 34px;
+    margin-top: 8px;
+  }
+
+  .counter-unit.detail .counter-value {
+    font-size: 56px;
+    color: #1B1916;
+    min-width: 2ch;
+  }
+
+  .counter-unit.detail .counter-label {
+    font-size: 13px;
+    color: #46423A;
+  }
+
+  .counter-sep {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #C7C1B7;
+    line-height: 1;
+    margin-bottom: 26px;
+    user-select: none;
+  }
+
+  .caption {
+    margin-top: 34px;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #46423A;
+    max-width: 900px;
+  }
+
+  .caption .drug-name {
+    color: #C7C1B7;
+    font-style: normal;
+  }
+
+  .footnote {
+    margin-top: 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: #C7C1B7;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <div class="framing-above">It has been</div>
+
+  <div class="counter-container">
+    <div class="counter-row years-row">
+      <div class="counter-unit years">
+        <div class="counter-value" id="years">&mdash;</div>
+        <div class="counter-label">Years</div>
+      </div>
+    </div>
+
+    <div class="counter-row details-row">
+      <div class="counter-unit detail">
+        <div class="counter-value" id="days">&mdash;</div>
+        <div class="counter-label">Days</div>
+      </div>
+
+      <div class="counter-sep">&middot;</div>
+
+      <div class="counter-unit detail">
+        <div class="counter-value" id="hours">&mdash;</div>
+        <div class="counter-label">Hours</div>
+      </div>
+
+      <div class="counter-sep">&middot;</div>
+
+      <div class="counter-unit detail">
+        <div class="counter-value" id="minutes">&mdash;</div>
+        <div class="counter-label">Minutes</div>
+      </div>
+
+      <div class="counter-sep">&middot;</div>
+
+      <div class="counter-unit detail">
+        <div class="counter-value" id="seconds">&mdash;</div>
+        <div class="counter-label">Seconds</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="caption">since FDA approval of <span class="drug-name">Cymbalta&reg;</span> for generalized anxiety disorder (GAD)</p>
+  <p class="footnote">FDA approval announced February 26, 2007 &middot; Cymbalta&reg; is a registered trademark of Eli Lilly and Company</p>
+
+</div>
+
+<script>
+  const START = new Date('2007-02-26T00:00:00');
+
+  const el = {
+    years:   document.getElementById('years'),
+    days:    document.getElementById('days'),
+    hours:   document.getElementById('hours'),
+    minutes: document.getElementById('minutes'),
+    seconds: document.getElementById('seconds'),
+  };
+
+  function pad(n, width = 2) {
+    return String(n).padStart(width, '0');
+  }
+
+  function elapsedSince(start, now) {
+    let years = now.getFullYear() - start.getFullYear();
+    const anniversaryThisYear = new Date(now.getFullYear(), start.getMonth(), start.getDate());
+    if (now < anniversaryThisYear) years--;
+
+    const lastAnniversary = new Date(start.getFullYear() + years, start.getMonth(), start.getDate());
+    const msSinceAnniversary = now - lastAnniversary;
+    const daysSinceAnniversary = Math.floor(msSinceAnniversary / (1000 * 60 * 60 * 24));
+
+    const remainder = msSinceAnniversary - daysSinceAnniversary * 86400000;
+    const hours   = Math.floor(remainder / 3600000);
+    const minutes = Math.floor((remainder % 3600000) / 60000);
+    const seconds = Math.floor((remainder % 60000) / 1000);
+
+    return { years, days: daysSinceAnniversary, hours, minutes, seconds };
+  }
+
+  function update() {
+    const now = new Date();
+    const { years, days, hours, minutes, seconds } = elapsedSince(START, now);
+
+    el.years.textContent   = years;
+    el.days.textContent    = days;
+    el.hours.textContent   = pad(hours);
+    el.minutes.textContent = pad(minutes);
+    el.seconds.textContent = pad(seconds);
+  }
+
+  update();
+  setInterval(update, 250);
+</script>
+
+</body>
+</html>
