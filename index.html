@@ -3,69 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cymbalta&reg; Counter &mdash; Definium</title>
-<meta name="description" content="A live counter tracking how long it has been since FDA approval of Cymbalta for generalized anxiety disorder, styled for embedding in a Definium Therapeutics presentation slide.">
+<title>Cymbalta&reg; Counter &mdash; Definium Therapeutics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23340022'/%3E%3Crect x='9' y='3' width='6' height='6' fill='%23FF531E'/%3E%3Crect x='9' y='15' width='6' height='6' fill='%23FF531E'/%3E%3Crect x='3' y='9' width='6' height='6' fill='%23FF531E'/%3E%3Crect x='15' y='9' width='6' height='6' fill='%23FF531E'/%3E%3C/svg%3E">
+<meta name="description" content="A live counter tracking how long it has been since FDA approval of Cymbalta for generalized anxiety disorder, presented by Voyage and Definium Therapeutics.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html, body {
-    background: transparent;
-    width: 100%;
     height: 100%;
   }
 
   body {
     font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EBE7E1 100%);
+    color: #1B1916;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    padding: clamp(1rem, 2.2vw, 1.6rem) clamp(1.5rem, 4vw, 3rem);
+    background: #FFFFFF;
+    border-bottom: 3px solid #FF531E;
   }
 
-  /* Fixed slide-friendly stage. Drop this frame straight into a widescreen
-     PowerPoint slide (13.33in x 7.5in @ 96dpi = 1280x720) as a transparent
-     PNG/web object; background shows through. */
-  .stage {
-    width: 1400px;
-    height: 640px;
-    flex: 0 0 auto;
+  .brand {
+    display: flex;
+    align-items: center;
+  }
+
+  .brand-voyage img {
+    height: clamp(1.4rem, 2.8vw, 2rem);
+    width: auto;
+    display: block;
+  }
+
+  .brand-divider {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: #C7C1B7;
+    user-select: none;
+  }
+
+  .brand-definium img {
+    height: clamp(1.6rem, 3.4vw, 2.5rem);
+    width: auto;
+    display: block;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: transparent;
+    padding: clamp(2.5rem, 6vw, 5rem) 2rem;
+    position: relative;
+  }
+
+  .main::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(255, 83, 30, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 90%, rgba(52, 0, 34, 0.05) 0%, transparent 65%);
+    pointer-events: none;
   }
 
   .framing-above {
     font-family: 'Inter', sans-serif;
-    font-size: 20px;
+    font-size: clamp(0.7rem, 1.4vw, 0.85rem);
     font-weight: 600;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: #46423A;
-    margin-bottom: 28px;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   }
 
+  /* ── COUNTER ── */
   .counter-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    width: 100%;
   }
 
   .counter-row {
     display: flex;
     justify-content: center;
     align-items: flex-end;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .details-row {
+    gap: clamp(1rem, 2.6vw, 2.2rem);
+    margin-top: clamp(0.5rem, 1.4vw, 1rem);
   }
 
   .counter-unit {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: clamp(0.5rem, 1vw, 0.75rem);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .counter-unit:hover {
+    transform: translateY(-4px);
   }
 
   .counter-value {
@@ -76,6 +136,7 @@
     letter-spacing: -0.02em;
     display: inline-flex;
     justify-content: center;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
   }
 
   .counter-label {
@@ -87,50 +148,51 @@
   }
 
   .counter-unit.years .counter-value {
-    font-size: 180px;
+    font-size: clamp(5rem, 15vw, 13rem);
     color: #340022;
     min-width: 2.2ch;
+    text-shadow: 0 0 40px rgba(52, 0, 34, 0.08);
+  }
+
+  .counter-unit.years:hover .counter-value {
+    text-shadow: 0 0 50px rgba(255, 83, 30, 0.18);
   }
 
   .counter-unit.years .counter-label {
-    font-size: 22px;
+    font-size: clamp(0.8rem, 1.6vw, 1.05rem);
     color: #FF531E;
     letter-spacing: 0.34em;
   }
 
-  .details-row {
-    gap: 34px;
-    margin-top: 8px;
-  }
-
   .counter-unit.detail .counter-value {
-    font-size: 56px;
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
     color: #1B1916;
     min-width: 2ch;
   }
 
   .counter-unit.detail .counter-label {
-    font-size: 13px;
+    font-size: clamp(0.6rem, 1.2vw, 0.75rem);
     color: #46423A;
   }
 
   .counter-sep {
     font-family: 'Playfair Display', serif;
-    font-size: 40px;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
     color: #C7C1B7;
     line-height: 1;
-    margin-bottom: 26px;
+    margin-bottom: clamp(1rem, 2.4vw, 1.6rem);
     user-select: none;
   }
 
+  /* ── CAPTION ── */
   .caption {
-    margin-top: 34px;
+    margin-top: clamp(2rem, 4.5vw, 3rem);
     font-family: 'Playfair Display', serif;
-    font-size: 26px;
+    font-size: clamp(1.15rem, 2.6vw, 1.7rem);
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.55;
     color: #46423A;
-    max-width: 900px;
+    max-width: 42rem;
   }
 
   .caption .drug-name {
@@ -138,18 +200,40 @@
     font-style: normal;
   }
 
+  /* ── FOOTER ── */
+  .footer {
+    padding: clamp(1.5rem, 3vw, 2.5rem) 2rem;
+    text-align: center;
+  }
+
   .footnote {
-    margin-top: 18px;
     font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
     color: #C7C1B7;
+    line-height: 1.7;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .header { flex-wrap: wrap; gap: 0.75rem; }
+    .counter-sep { display: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="stage">
+<header class="header">
+  <div class="brand brand-voyage">
+    <img src="assets/voyage-mono-white.svg" alt="Voyage">
+  </div>
+  <span class="brand-divider">&times;</span>
+  <div class="brand brand-definium">
+    <img src="assets/definium-logo.png" alt="Definium Therapeutics">
+  </div>
+</header>
+
+<main class="main">
 
   <div class="framing-above">It has been</div>
 
@@ -191,9 +275,12 @@
   </div>
 
   <p class="caption">since FDA approval of <span class="drug-name">Cymbalta&reg;</span> for generalized anxiety disorder (GAD)</p>
-  <p class="footnote">FDA approval announced February 26, 2007 &middot; Cymbalta&reg; is a registered trademark of Eli Lilly and Company</p>
 
-</div>
+</main>
+
+<footer class="footer">
+  <p class="footnote">FDA approval announced February 26, 2007 &middot; Cymbalta&reg; is a registered trademark of Eli Lilly and Company &middot; This page is not affiliated with, sponsored by, or endorsed by Eli Lilly and Company or the FDA.</p>
+</footer>
 
 <script>
   const START = new Date('2007-02-26T00:00:00');
